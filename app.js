@@ -83,12 +83,12 @@ window.addEventListener('DOMContentLoaded', () => {
   setupParentButton();
   setupLevelModal();
 
-  // Показываем заставку 3 секунды, затем стартуем игру
+  // Заставка splash.gif показывается 4 секунды, затем открывается игра
   setTimeout(() => {
     document.getElementById('splash-screen').classList.remove('active');
     document.getElementById('game-screen').classList.add('active');
     startRound();
-  }, 3000);
+  }, 4000);
 });
 
 // === ПОДБОР ЛУЧШЕГО РУССКОГО ГОЛОСА (ЗАПАСНОЙ ВАРИАНТ) ===
@@ -199,7 +199,6 @@ function playSegment(segment, onDone = null) {
 }
 
 // === ПРОИГРЫВАНИЕ ЦЕПОЧКИ СЛОВ ИЛИ ФРАЗЫ ===
-// segments — массив объектов вида [{ text: 'Большой', audio: 'assets/sounds/size_large.mp3' }, ...]
 function playSequence(segments, { duckMusic = false } = {}) {
   stopCurrentVoice();
 
@@ -240,15 +239,6 @@ function playTone(freq, type = 'sine', duration = 0.15) {
 }
 
 function playSuccessMelody() {
-  // Если захочешь фоновую музыку при победе — раскомментируй:
-  // if (!bgMusicAudio) {
-  //   bgMusicAudio = new Audio('assets/sounds/win_music.mp3');
-  //   bgMusicAudio.loop = true;
-  // }
-  // bgMusicAudio.currentTime = 0;
-  // bgMusicAudio.volume = 0.7;
-  // bgMusicAudio.play().catch(() => {});
-
   const notes = [523.25, 659.25, 783.99, 1046.50];
   notes.forEach((freq, i) => {
     setTimeout(() => playTone(freq, 'triangle', 0.25), i * 110);
