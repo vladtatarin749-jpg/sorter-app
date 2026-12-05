@@ -1,65 +1,42 @@
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none; /* Важно для плавного перетаскивания на Android */
-  margin: 0;
-  padding: 0;
 }
 
-body {
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 100%);
-  width: 100vw;
-  height: 100vh;
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #f4f8fb;
+  touch-action: none;
 }
 
 .screen {
-  position: absolute;
-  inset: 0;
   display: none;
-  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
 }
 
 .screen.active {
   display: flex;
+  flex-direction: column;
 }
 
 /* ЗАСТАВКА */
 #splash-screen {
-  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  background: #ffffff;
   align-items: center;
   justify-content: center;
   z-index: 100;
 }
 
-.splash-placeholder {
-  text-align: center;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 40px 60px;
-  border-radius: 32px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
-}
-
-.splash-shapes {
-  font-size: 4rem;
-  margin-bottom: 12px;
-  animation: bounce 1.2s infinite alternate;
-}
-
-.splash-placeholder h1 {
-  font-size: 2.5rem;
-  color: #ff6f00;
-  margin-bottom: 8px;
-}
-
-.splash-placeholder p {
-  font-size: 1.2rem;
-  color: #666;
-}
-
-.splash-img {
+.splash-media {
   width: 100vw;
   height: 100vh;
   object-fit: cover;
@@ -67,30 +44,51 @@ body {
 
 /* ВЕРХНЯЯ ПАНЕЛЬ */
 .top-bar {
-  height: 68px;
-  padding: 8px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 10px 20px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+  gap: 12px;
 }
 
+.score-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff8e1;
+  border: 2px solid #ffd54f;
+  border-radius: 24px;
+  padding: 6px 16px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #f57c00;
+}
+
+.task-banner {
+  background: #e3f2fd;
+  color: #1565c0;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 8px 24px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+/* КНОПКА РОДИТЕЛЕЙ */
 .parent-btn {
   position: relative;
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   border: none;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-}
-
-.gear-icon {
-  font-size: 1.5rem;
-  z-index: 2;
 }
 
 .progress-ring {
@@ -106,94 +104,74 @@ body {
   transition: stroke-dashoffset 0.05s linear;
 }
 
-.task-banner {
-  background: #ffffff;
-  padding: 10px 28px;
-  border-radius: 24px;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #37474f;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+.gear-icon {
+  font-size: 24px;
+  z-index: 1;
 }
 
-.stars-counter {
-  background: #fff8e1;
-  border: 3px solid #ffca28;
-  padding: 8px 20px;
-  border-radius: 24px;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #f57f17;
-}
-
-/* ИГРОВАЯ ЗОНА */
-.play-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 10px 24px 24px;
-}
-
-/* КОРЗИНКИ */
+/* КОРЗИНЫ */
 .baskets-container {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
-  gap: 16px;
-  height: 48%;
+  gap: 18px;
+  padding: 16px 20px 8px;
+  flex-wrap: wrap;
 }
 
 .basket {
-  flex: 1;
-  max-width: 260px;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.9);
-  border: 5px dashed #90a4ae;
-  border-radius: 28px;
+  min-width: 128px;
+  min-height: 126px;
+  padding: 10px 14px;
+  border-radius: 22px;
+  border: 4px dashed #90a4ae;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  transition: transform 0.2s, border-color 0.2s, background 0.2s;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  gap: 6px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .basket.highlight {
-  transform: scale(1.06);
-  border-style: solid;
-  background: #ffffff;
+  transform: scale(1.08);
+  background: #e8f5e9;
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.22);
 }
 
 .basket.hint-pulse {
-  animation: hintPulse 0.8s ease-in-out infinite alternate;
-  border-color: #ff9800;
-  border-style: solid;
+  animation: pulseHint 1s infinite ease-in-out;
+  box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.45);
+}
+
+@keyframes pulseHint {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
 }
 
 .basket-label {
-  margin-top: 8px;
-  font-size: 1.1rem;
+  font-size: 16px;
   font-weight: 700;
-  color: #455a64;
+  color: #37474f;
   text-align: center;
 }
 
-/* ФИГУРКИ */
+/* ФИГУРКИ ДЛЯ ПЕРЕТАСКИВАНИЯ */
 .items-container {
+  flex: 1;
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
-  height: 44%;
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: 28px;
-  padding: 10px 20px;
+  gap: 28px;
+  padding: 12px 24px 24px;
+  flex-wrap: wrap;
 }
 
 .shape-slot {
-  width: 140px;
-  height: 140px;
+  width: 130px;
+  height: 130px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,19 +179,21 @@ body {
 
 .draggable-shape {
   cursor: grab;
-  transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
-  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
 }
 
 .draggable-shape.dragging {
-  transition: none;
-  transform: scale(1.15);
-  z-index: 50;
   cursor: grabbing;
+  transition: none;
+  z-index: 50;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
 }
 
-/* ПРАЗДНИК ПОСЛЕ УРОВНЯ */
+/* ПОЗДРАВЛЕНИЕ */
 .celebration-overlay {
   position: fixed;
   inset: 0;
@@ -226,24 +206,30 @@ body {
 
 .celebration-card {
   background: #ffffff;
-  padding: 36px 64px;
-  border-radius: 36px;
+  border-radius: 30px;
+  padding: 28px 40px;
   text-align: center;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
-  animation: popIn 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  animation: popIn 0.3s ease;
 }
 
-.celebration-emoji {
-  font-size: 4.5rem;
+@keyframes popIn {
+  0% { transform: scale(0.75); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.celebration-stars {
+  font-size: 40px;
   margin-bottom: 10px;
 }
 
-.celebration-card h2 {
-  font-size: 2.6rem;
-  color: #ff6f00;
+.praise-text {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2e7d32;
 }
 
-/* РОДИТЕЛЬСКОЕ МЕНЮ */
+/* МОДАЛЬНОЕ ОКНО РОДИТЕЛЕЙ */
 .modal {
   position: fixed;
   inset: 0;
@@ -252,80 +238,66 @@ body {
   align-items: center;
   justify-content: center;
   z-index: 90;
+  padding: 16px;
 }
 
 .modal-card {
-  background: #fff;
-  width: 90%;
-  max-width: 580px;
-  border-radius: 28px;
-  padding: 24px 30px;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 24px 28px;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
 .modal-card h2 {
-  font-size: 1.5rem;
+  margin: 0 0 6px;
+  font-size: 24px;
   color: #263238;
-  margin-bottom: 6px;
 }
 
-.modal-hint {
-  font-size: 0.95rem;
+.modal-subtitle {
+  margin: 0 0 18px;
   color: #607d8b;
-  margin-bottom: 14px;
+  font-size: 15px;
 }
 
 .level-buttons {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .lvl-btn {
-  text-align: left;
   padding: 12px 16px;
-  border: 2px solid #cfd8dc;
+  font-size: 17px;
+  font-weight: 700;
   border-radius: 14px;
+  border: 2px solid #cfd8dc;
   background: #f8fafc;
-  font-size: 1rem;
-  color: #37474f;
+  color: #263238;
   cursor: pointer;
 }
 
 .lvl-btn.active-lvl {
-  border-color: #ff9800;
-  background: #fff3e0;
-  font-weight: 600;
+  background: #1976d2;
+  border-color: #1976d2;
+  color: #ffffff;
 }
 
-.close-modal-btn {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 14px;
-  background: #4caf50;
-  color: #fff;
-  font-size: 1.1rem;
+.close-btn {
+  padding: 10px 20px;
+  font-size: 16px;
   font-weight: 700;
+  border-radius: 12px;
+  border: none;
+  background: #eceff1;
+  color: #37474f;
   cursor: pointer;
 }
 
 .hidden {
   display: none !important;
-}
-
-@keyframes bounce {
-  from { transform: translateY(0); }
-  to { transform: translateY(-10px); }
-}
-
-@keyframes hintPulse {
-  from { transform: scale(1); }
-  to { transform: scale(1.07); }
-}
-
-@keyframes popIn {
-  from { transform: scale(0.5); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
 }
