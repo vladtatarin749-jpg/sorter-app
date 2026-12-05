@@ -1,0 +1,12 @@
+{
+  "name": "smart-sorter",
+  "version": "1.0.0",
+  "description": "Весёлый сортер для детей",
+  "scripts": {
+    "build": "echo \"Static web files ready\""
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

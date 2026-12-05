@@ -1,0 +1,331 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none; /* Важно для плавного перетаскивания на Android */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 100%);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ЗАСТАВКА */
+#splash-screen {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.splash-placeholder {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px 60px;
+  border-radius: 32px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.splash-shapes {
+  font-size: 4rem;
+  margin-bottom: 12px;
+  animation: bounce 1.2s infinite alternate;
+}
+
+.splash-placeholder h1 {
+  font-size: 2.5rem;
+  color: #ff6f00;
+  margin-bottom: 8px;
+}
+
+.splash-placeholder p {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.splash-img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* ВЕРХНЯЯ ПАНЕЛЬ */
+.top-bar {
+  height: 68px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.parent-btn {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border: none;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.gear-icon {
+  font-size: 1.5rem;
+  z-index: 2;
+}
+
+.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__circle {
+  stroke-dasharray: 144.5;
+  stroke-dashoffset: 144.5;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+.task-banner {
+  background: #ffffff;
+  padding: 10px 28px;
+  border-radius: 24px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #37474f;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.stars-counter {
+  background: #fff8e1;
+  border: 3px solid #ffca28;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f57f17;
+}
+
+/* ИГРОВАЯ ЗОНА */
+.play-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 24px 24px;
+}
+
+/* КОРЗИНКИ */
+.baskets-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 16px;
+  height: 48%;
+}
+
+.basket {
+  flex: 1;
+  max-width: 260px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 5px dashed #90a4ae;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.basket.highlight {
+  transform: scale(1.06);
+  border-style: solid;
+  background: #ffffff;
+}
+
+.basket.hint-pulse {
+  animation: hintPulse 0.8s ease-in-out infinite alternate;
+  border-color: #ff9800;
+  border-style: solid;
+}
+
+.basket-label {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #455a64;
+  text-align: center;
+}
+
+/* ФИГУРКИ */
+.items-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 44%;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 28px;
+  padding: 10px 20px;
+}
+
+.shape-slot {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.draggable-shape {
+  cursor: grab;
+  transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+  z-index: 10;
+}
+
+.draggable-shape.dragging {
+  transition: none;
+  transform: scale(1.15);
+  z-index: 50;
+  cursor: grabbing;
+}
+
+/* ПРАЗДНИК ПОСЛЕ УРОВНЯ */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+}
+
+.celebration-card {
+  background: #ffffff;
+  padding: 36px 64px;
+  border-radius: 36px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  animation: popIn 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.celebration-emoji {
+  font-size: 4.5rem;
+  margin-bottom: 10px;
+}
+
+.celebration-card h2 {
+  font-size: 2.6rem;
+  color: #ff6f00;
+}
+
+/* РОДИТЕЛЬСКОЕ МЕНЮ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+}
+
+.modal-card {
+  background: #fff;
+  width: 90%;
+  max-width: 580px;
+  border-radius: 28px;
+  padding: 24px 30px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+}
+
+.modal-card h2 {
+  font-size: 1.5rem;
+  color: #263238;
+  margin-bottom: 6px;
+}
+
+.modal-hint {
+  font-size: 0.95rem;
+  color: #607d8b;
+  margin-bottom: 14px;
+}
+
+.level-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lvl-btn {
+  text-align: left;
+  padding: 12px 16px;
+  border: 2px solid #cfd8dc;
+  border-radius: 14px;
+  background: #f8fafc;
+  font-size: 1rem;
+  color: #37474f;
+  cursor: pointer;
+}
+
+.lvl-btn.active-lvl {
+  border-color: #ff9800;
+  background: #fff3e0;
+  font-weight: 600;
+}
+
+.close-modal-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 14px;
+  background: #4caf50;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes hintPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

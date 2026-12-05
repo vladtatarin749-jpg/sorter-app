@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Умный Сортер</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ЭКРАН ЗАСТАВКИ (сюда позже добавишь свою картинку/GIF) -->
+  <div id="splash-screen" class="screen active">
+    <div class="splash-content">
+      <!-- Пример для твоей будущей заставки:
+      <img src="assets/splash/splash.gif" alt="Заставка" class="splash-img" />
+      -->
+      <div class="splash-placeholder">
+        <div class="splash-shapes">🔴 🟨 🔺</div>
+        <h1>Весёлый Сортер</h1>
+        <p>Загружаем игру...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ ИГРОВОЙ ЭКРАН -->
+  <div id="game-screen" class="screen">
+    <!-- Верхняя панель -->
+    <header class="top-bar">
+      <!-- Кнопка настроек с защитой от случайного нажатия (удержание 1.5 сек) -->
+      <button id="parent-btn" class="parent-btn" aria-label="Меню родителей">
+        <svg class="progress-ring" width="54" height="54">
+          <circle class="progress-ring__circle" stroke="#ff9800" stroke-width="4" fill="transparent" r="23" cx="27" cy="27"/>
+        </svg>
+        <span class="gear-icon">⚙️</span>
+      </button>
+
+      <div id="task-banner" class="task-banner">Разложи по цветам</div>
+
+      <div class="stars-counter">⭐ <span id="score-val">0</span></div>
+    </header>
+
+    <!-- Зона корзинок (цели) -->
+    <main class="play-area">
+      <div id="baskets-container" class="baskets-container"></div>
+
+      <!-- Зона фигурок (откуда перетаскиваем) -->
+      <div id="items-container" class="items-container"></div>
+    </main>
+
+    <!-- Праздничный оверлей после уровня -->
+    <div id="celebration-overlay" class="celebration-overlay hidden">
+      <div class="celebration-card">
+        <div class="celebration-emoji">🎉🌟🎈</div>
+        <h2 id="praise-text">Умница!</h2>
+      </div>
+    </div>
+
+    <!-- Родительское меню выбора уровня -->
+    <div id="parent-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Выбор уровня сложности</h2>
+        <p class="modal-hint">Нажмите на нужный уровень, чтобы начать сразу с него:</p>
+        <div class="level-buttons">
+          <button class="lvl-btn" data-level="1">
+            <strong>Уровень 1:</strong> Только цвет (Красный, Синий, Жёлтый)
+          </button>
+          <button class="lvl-btn" data-level="2">
+            <strong>Уровень 2:</strong> Только форма (Круг, Квадрат, Треугольник)
+          </button>
+          <button class="lvl-btn" data-level="3">
+            <strong>Уровень 3:</strong> Только размер (Большой, Средний, Маленький)
+          </button>
+          <button class="lvl-btn" data-level="4">
+            <strong>Уровень 4:</strong> Цвет + Форма (2 признака)
+          </button>
+          <button class="lvl-btn" data-level="5">
+            <strong>Уровень 5:</strong> Цвет + Форма + Размер (3 признака)
+          </button>
+        </div>
+        <button id="close-modal-btn" class="close-modal-btn">Продолжить игру</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
