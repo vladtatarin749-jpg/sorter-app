@@ -49,7 +49,8 @@ jobs:
       - name: Install dependencies and init Capacitor
         run: |
           npm install
-          npx cap init "Весёлый Сортер" "com.home.sorter" --web-dir=www
+          npm install @capacitor/android
+          npx cap init "Smart Sorter" "com.home.sorter" --web-dir=www
           npx cap add android
 
       - name: Lock screen orientation to landscape
